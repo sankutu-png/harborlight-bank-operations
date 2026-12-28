@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Money is stored and passed as whole paise (integers); convert only at the edges with `src/lib/money.ts`. Why: floats drift.
+- Balances change only through the database functions `bank_move_money` and `bank_transfer`; app code never updates `balance_paise` or inserts transactions. Why: the rules (no overdraft, active accounts only) and the audit trail must hold for every caller.
+- Bank operations live in `src/lib/bank.server.ts`; server functions (`bank.functions.ts`) and REST routes (`src/routes/api/`) both call it. Why: the screens and the API must behave the same.
+- Every REST route goes through `handleApi` in `src/lib/bank-api.server.ts`, which requires a signed-in session. Why: a route guard does not protect `/api`.

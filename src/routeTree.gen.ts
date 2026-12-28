@@ -10,33 +10,240 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDevelopersRouteImport } from './routes/_authenticated/developers'
+import { Route as AuthenticatedTransactionsRouteImport } from './routes/_authenticated/transactions'
+import { Route as ApiSummaryRouteImport } from './routes/api/summary'
+import { Route as ApiTransactionsRouteImport } from './routes/api/transactions'
+import { Route as ApiTransfersRouteImport } from './routes/api/transfers'
+import { Route as AuthenticatedAccountsIndexRouteImport } from './routes/_authenticated/accounts/index'
+import { Route as AuthenticatedAccountsAccountIdRouteImport } from './routes/_authenticated/accounts/$accountId'
+import { Route as ApiAccountsIndexRouteImport } from './routes/api/accounts/index'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as ApiCustomersIndexRouteImport } from './routes/api/customers/index'
+import { Route as ApiAccountsAccountIdIndexRouteImport } from './routes/api/accounts/$accountId/index'
+import { Route as ApiAccountsAccountIdDepositRouteImport } from './routes/api/accounts/$accountId/deposit'
+import { Route as ApiAccountsAccountIdWithdrawRouteImport } from './routes/api/accounts/$accountId/withdraw'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCustomersRoute = AuthenticatedCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDevelopersRoute = AuthenticatedDevelopersRouteImport.update({
+  id: '/developers',
+  path: '/developers',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTransactionsRoute =
+  AuthenticatedTransactionsRouteImport.update({
+    id: '/transactions',
+    path: '/transactions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiSummaryRoute = ApiSummaryRouteImport.update({
+  id: '/api/summary',
+  path: '/api/summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTransactionsRoute = ApiTransactionsRouteImport.update({
+  id: '/api/transactions',
+  path: '/api/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTransfersRoute = ApiTransfersRouteImport.update({
+  id: '/api/transfers',
+  path: '/api/transfers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountsIndexRoute =
+  AuthenticatedAccountsIndexRouteImport.update({
+    id: '/accounts/',
+    path: '/accounts/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountsAccountIdRoute =
+  AuthenticatedAccountsAccountIdRouteImport.update({
+    id: '/accounts/$accountId',
+    path: '/accounts/$accountId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiAccountsIndexRoute = ApiAccountsIndexRouteImport.update({
+  id: '/api/accounts/',
+  path: '/api/accounts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCustomersIndexRoute = ApiCustomersIndexRouteImport.update({
+  id: '/api/customers/',
+  path: '/api/customers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAccountsAccountIdIndexRoute =
+  ApiAccountsAccountIdIndexRouteImport.update({
+    id: '/api/accounts/$accountId/',
+    path: '/api/accounts/$accountId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAccountsAccountIdDepositRoute =
+  ApiAccountsAccountIdDepositRouteImport.update({
+    id: '/api/accounts/$accountId/deposit',
+    path: '/api/accounts/$accountId/deposit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAccountsAccountIdWithdrawRoute =
+  ApiAccountsAccountIdWithdrawRouteImport.update({
+    id: '/api/accounts/$accountId/withdraw',
+    path: '/api/accounts/$accountId/withdraw',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/customers': typeof AuthenticatedCustomersRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/developers': typeof AuthenticatedDevelopersRoute
+  '/transactions': typeof AuthenticatedTransactionsRoute
+  '/api/summary': typeof ApiSummaryRoute
+  '/api/transactions': typeof ApiTransactionsRoute
+  '/api/transfers': typeof ApiTransfersRoute
+  '/accounts/$accountId': typeof AuthenticatedAccountsAccountIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/accounts/': typeof AuthenticatedAccountsIndexRoute
+  '/api/accounts/': typeof ApiAccountsIndexRoute
+  '/api/customers/': typeof ApiCustomersIndexRoute
+  '/api/accounts/$accountId/deposit': typeof ApiAccountsAccountIdDepositRoute
+  '/api/accounts/$accountId/withdraw': typeof ApiAccountsAccountIdWithdrawRoute
+  '/api/accounts/$accountId/': typeof ApiAccountsAccountIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/customers': typeof AuthenticatedCustomersRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/developers': typeof AuthenticatedDevelopersRoute
+  '/transactions': typeof AuthenticatedTransactionsRoute
+  '/api/summary': typeof ApiSummaryRoute
+  '/api/transactions': typeof ApiTransactionsRoute
+  '/api/transfers': typeof ApiTransfersRoute
+  '/accounts/$accountId': typeof AuthenticatedAccountsAccountIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/accounts': typeof AuthenticatedAccountsIndexRoute
+  '/api/accounts': typeof ApiAccountsIndexRoute
+  '/api/customers': typeof ApiCustomersIndexRoute
+  '/api/accounts/$accountId/deposit': typeof ApiAccountsAccountIdDepositRoute
+  '/api/accounts/$accountId/withdraw': typeof ApiAccountsAccountIdWithdrawRoute
+  '/api/accounts/$accountId': typeof ApiAccountsAccountIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_authenticated/customers': typeof AuthenticatedCustomersRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/developers': typeof AuthenticatedDevelopersRoute
+  '/_authenticated/transactions': typeof AuthenticatedTransactionsRoute
+  '/api/summary': typeof ApiSummaryRoute
+  '/api/transactions': typeof ApiTransactionsRoute
+  '/api/transfers': typeof ApiTransfersRoute
+  '/_authenticated/accounts/$accountId': typeof AuthenticatedAccountsAccountIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_authenticated/accounts/': typeof AuthenticatedAccountsIndexRoute
+  '/api/accounts/': typeof ApiAccountsIndexRoute
+  '/api/customers/': typeof ApiCustomersIndexRoute
+  '/api/accounts/$accountId/deposit': typeof ApiAccountsAccountIdDepositRoute
+  '/api/accounts/$accountId/withdraw': typeof ApiAccountsAccountIdWithdrawRoute
+  '/api/accounts/$accountId/': typeof ApiAccountsAccountIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/customers'
+    | '/dashboard'
+    | '/developers'
+    | '/transactions'
+    | '/api/summary'
+    | '/api/transactions'
+    | '/api/transfers'
+    | '/accounts/$accountId'
+    | '/api/auth/$'
+    | '/accounts/'
+    | '/api/accounts/'
+    | '/api/customers/'
+    | '/api/accounts/$accountId/deposit'
+    | '/api/accounts/$accountId/withdraw'
+    | '/api/accounts/$accountId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/customers'
+    | '/dashboard'
+    | '/developers'
+    | '/transactions'
+    | '/api/summary'
+    | '/api/transactions'
+    | '/api/transfers'
+    | '/accounts/$accountId'
+    | '/api/auth/$'
+    | '/accounts'
+    | '/api/accounts'
+    | '/api/customers'
+    | '/api/accounts/$accountId/deposit'
+    | '/api/accounts/$accountId/withdraw'
+    | '/api/accounts/$accountId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/_authenticated/customers'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/developers'
+    | '/_authenticated/transactions'
+    | '/api/summary'
+    | '/api/transactions'
+    | '/api/transfers'
+    | '/_authenticated/accounts/$accountId'
+    | '/api/auth/$'
+    | '/_authenticated/accounts/'
+    | '/api/accounts/'
+    | '/api/customers/'
+    | '/api/accounts/$accountId/deposit'
+    | '/api/accounts/$accountId/withdraw'
+    | '/api/accounts/$accountId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ApiSummaryRoute: typeof ApiSummaryRoute
+  ApiTransactionsRoute: typeof ApiTransactionsRoute
+  ApiTransfersRoute: typeof ApiTransfersRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiAccountsIndexRoute: typeof ApiAccountsIndexRoute
+  ApiCustomersIndexRoute: typeof ApiCustomersIndexRoute
+  ApiAccountsAccountIdDepositRoute: typeof ApiAccountsAccountIdDepositRoute
+  ApiAccountsAccountIdWithdrawRoute: typeof ApiAccountsAccountIdWithdrawRoute
+  ApiAccountsAccountIdIndexRoute: typeof ApiAccountsAccountIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +255,154 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/customers': {
+      id: '/_authenticated/customers'
+      path: '/customers'
+      fullPath: '/customers'
+      preLoaderRoute: typeof AuthenticatedCustomersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/developers': {
+      id: '/_authenticated/developers'
+      path: '/developers'
+      fullPath: '/developers'
+      preLoaderRoute: typeof AuthenticatedDevelopersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/transactions': {
+      id: '/_authenticated/transactions'
+      path: '/transactions'
+      fullPath: '/transactions'
+      preLoaderRoute: typeof AuthenticatedTransactionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/summary': {
+      id: '/api/summary'
+      path: '/api/summary'
+      fullPath: '/api/summary'
+      preLoaderRoute: typeof ApiSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/transactions': {
+      id: '/api/transactions'
+      path: '/api/transactions'
+      fullPath: '/api/transactions'
+      preLoaderRoute: typeof ApiTransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/transfers': {
+      id: '/api/transfers'
+      path: '/api/transfers'
+      fullPath: '/api/transfers'
+      preLoaderRoute: typeof ApiTransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/accounts/': {
+      id: '/_authenticated/accounts/'
+      path: '/accounts'
+      fullPath: '/accounts/'
+      preLoaderRoute: typeof AuthenticatedAccountsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounts/$accountId': {
+      id: '/_authenticated/accounts/$accountId'
+      path: '/accounts/$accountId'
+      fullPath: '/accounts/$accountId'
+      preLoaderRoute: typeof AuthenticatedAccountsAccountIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/accounts/': {
+      id: '/api/accounts/'
+      path: '/api/accounts'
+      fullPath: '/api/accounts/'
+      preLoaderRoute: typeof ApiAccountsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/customers/': {
+      id: '/api/customers/'
+      path: '/api/customers'
+      fullPath: '/api/customers/'
+      preLoaderRoute: typeof ApiCustomersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/accounts/$accountId/': {
+      id: '/api/accounts/$accountId/'
+      path: '/api/accounts/$accountId'
+      fullPath: '/api/accounts/$accountId/'
+      preLoaderRoute: typeof ApiAccountsAccountIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/accounts/$accountId/deposit': {
+      id: '/api/accounts/$accountId/deposit'
+      path: '/api/accounts/$accountId/deposit'
+      fullPath: '/api/accounts/$accountId/deposit'
+      preLoaderRoute: typeof ApiAccountsAccountIdDepositRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/accounts/$accountId/withdraw': {
+      id: '/api/accounts/$accountId/withdraw'
+      path: '/api/accounts/$accountId/withdraw'
+      fullPath: '/api/accounts/$accountId/withdraw'
+      preLoaderRoute: typeof ApiAccountsAccountIdWithdrawRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCustomersRoute: typeof AuthenticatedCustomersRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDevelopersRoute: typeof AuthenticatedDevelopersRoute
+  AuthenticatedTransactionsRoute: typeof AuthenticatedTransactionsRoute
+  AuthenticatedAccountsAccountIdRoute: typeof AuthenticatedAccountsAccountIdRoute
+  AuthenticatedAccountsIndexRoute: typeof AuthenticatedAccountsIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCustomersRoute: AuthenticatedCustomersRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDevelopersRoute: AuthenticatedDevelopersRoute,
+  AuthenticatedTransactionsRoute: AuthenticatedTransactionsRoute,
+  AuthenticatedAccountsAccountIdRoute: AuthenticatedAccountsAccountIdRoute,
+  AuthenticatedAccountsIndexRoute: AuthenticatedAccountsIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ApiSummaryRoute: ApiSummaryRoute,
+  ApiTransactionsRoute: ApiTransactionsRoute,
+  ApiTransfersRoute: ApiTransfersRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiAccountsIndexRoute: ApiAccountsIndexRoute,
+  ApiCustomersIndexRoute: ApiCustomersIndexRoute,
+  ApiAccountsAccountIdDepositRoute: ApiAccountsAccountIdDepositRoute,
+  ApiAccountsAccountIdWithdrawRoute: ApiAccountsAccountIdWithdrawRoute,
+  ApiAccountsAccountIdIndexRoute: ApiAccountsAccountIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
